@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الأمن السيبراني</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--tx:#14213d;--mu:#5b6b85;--ac:#0ea5a4;--ac2:#6366f1;--bd:#e2e8f0;--hero:linear-gradient(135deg,#0f172a,#1e3a8a 60%,#0ea5a4);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1120;--card:#131c31;--tx:#e8eefc;--mu:#93a4c3;--bd:#22304d}}
+:root[data-theme="dark"]{--bg:#0b1120;--card:#131c31;--tx:#e8eefc;--mu:#93a4c3;--bd:#22304d}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Tajawal',Tahoma,Arial,sans-serif;line-height:1.8}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;align-items:center;padding:10px 18px;background:var(--card);border-bottom:1px solid var(--bd);overflow-x:auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+nav b{margin-inline-end:auto;font-size:18px;white-space:nowrap;color:var(--ac)}
+nav a{color:var(--tx);text-decoration:none;padding:6px 12px;border-radius:99px;font-size:15px;white-space:nowrap}
+nav a:hover{background:var(--bd)}
+nav a.go{background:var(--ac);color:#fff;font-weight:700}
+.hero{background:var(--hero);color:#fff;text-align:center;padding:70px 20px 80px}
+.hero h1{font-size:clamp(30px,6vw,52px);margin:0 0 10px;font-weight:800}
+.hero p{max-width:620px;margin:0 auto 24px;opacity:.9;font-size:18px}
+.btn{display:inline-block;background:#fff;color:#0f172a;padding:12px 26px;border-radius:99px;font-weight:700;text-decoration:none;font-family:inherit;font-size:16px;border:0;cursor:pointer}
+main{max-width:1050px;margin:0 auto;padding:10px 18px 60px}
+section{padding-top:44px}
+h2{font-size:28px;margin:0 0 6px}
+h2::after{content:"";display:block;width:54px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ac),var(--ac2));margin-top:6px}
+.sub{color:var(--mu);margin:8px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+.card .ic{font-size:30px}
+.card h3{margin:6px 0 4px;font-size:19px}
+.card p{margin:0;color:var(--mu);font-size:15px}
+.def{background:var(--card);border:1px solid var(--bd);border-right:5px solid var(--ac);border-radius:16px;padding:22px;font-size:18px}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+.tri div{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;text-align:center}
+.tri b{display:block;color:var(--ac2);font-size:18px}
+.tag{display:inline-block;font-size:12px;background:var(--bd);border-radius:99px;padding:1px 10px;margin-top:8px;color:var(--mu)}
+footer{text-align:center;color:var(--mu);padding:30px}
+#board{display:none}
+body.show-board #home{display:none}
+body.show-board #board{display:block}
+.stu{display:flex;flex-direction:column;gap:10px;min-height:120px}
+.stu .top{display:flex;align-items:center;gap:10px}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.stu h3{margin:0;font-size:17px}
+.files{display:flex;flex-direction:column;gap:6px;flex:1}
+.files a{font-size:14px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:5px 10px;color:var(--tx);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files small{color:var(--mu)}
+.plus{width:46px;height:46px;border-radius:50%;border:2px dashed var(--ac);background:transparent;color:var(--ac);font-size:28px;line-height:1;cursor:pointer;align-self:flex-start}
+.plus:hover{background:var(--ac);color:#fff}
+.plus[disabled]{opacity:.5;cursor:wait}
+#msg{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin-bottom:16px;color:var(--mu);font-size:14px}
+@keyframes grad{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+@keyframes fl{50%{transform:translateY(-14px)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}100%{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
+.hero{background-size:200% 200%;animation:grad 12s ease infinite;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08);animation:fl 6s ease-in-out infinite}
+.hero::before{width:220px;height:220px;top:-60px;left:-40px}
+.hero::after{width:160px;height:160px;bottom:-50px;right:8%;animation-delay:-3s}
+.shield{font-size:72px;display:inline-block;animation:fl 3s ease-in-out infinite}
+.hero .btn{animation:pulse 2s infinite}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+.card{transition:opacity .6s,transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(14,165,164,.25)}
+.inp{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;margin:8px 0}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;transition:width .4s,background .4s}
+.qb{display:flex;gap:8px;margin:10px 0}
+.qb button{flex:1;padding:10px;border-radius:12px;border:0;font:inherit;font-weight:700;color:#fff;cursor:pointer;transition:transform .15s}
+.qb button:active{transform:scale(.95)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav>
+<b>🛡️ الأمن السيبراني</b>
+<a href="#">الرئيسية</a>
+<a href="#def">التعريف</a>
+<a href="#ex">أمثلة</a>
+<a href="#jobs">الوظائف</a>
+<a href="#try">جرّبي</a>
+<a href="#tips">نصائح</a>
+<a class="go" href="#board">لوحة المناقشة</a>
+</nav>
+
+<div id="home">
+<header class="hero">
+<div class="shield">🛡️</div>
+<h1>الأمن السيبراني</h1>
+<p>حماية الأنظمة والشبكات والبيانات من الهجمات الرقمية، تعرّفي على المفاهيم والأمثلة والوظائف في هذا المجال.</p>
+<a class="btn" href="#board">اذهبي إلى لوحة المناقشة ←</a>
+</header>
+<main>
+<section id="def">
+<h2>ما هو الأمن السيبراني؟</h2>
+<p class="sub">التعريف والمبادئ الأساسية</p>
+<div class="def">هو مجموعة من التقنيات والعمليات والممارسات التي تهدف إلى حماية الأجهزة والشبكات والبرامج والبيانات من الاختراق أو التلف أو الوصول غير المصرّح به.</div>
+<div class="tri">
+<div><b>السرية</b>إتاحة المعلومات للمصرّح لهم فقط</div>
+<div><b>السلامة</b>ضمان أن البيانات غير معدّلة أو مزوّرة</div>
+<div><b>التوافر</b>بقاء الأنظمة والخدمات متاحة عند الحاجة</div>
+</div>
+</section>
+
+<section>
+<h2>تعريفات مهمة</h2>
+<p class="sub">مصطلحات تسمعينها كثيرًا</p>
+<div class="grid">
+<div class="card"><div class="ic">🦠</div><h3>البرمجيات الخبيثة</h3><p>برامج ضارة تُصمَّم لإتلاف الأجهزة أو سرقة البيانات، مثل الفيروسات وبرامج الفدية.</p></div>
+<div class="card"><div class="ic">🎣</div><h3>التصيّد الإلكتروني</h3><p>رسائل أو روابط مزيفة تنتحل جهة موثوقة لخداعك وسرقة معلوماتك.</p></div>
+<div class="card"><div class="ic">🔥</div><h3>الجدار الناري</h3><p>نظام يراقب حركة الشبكة ويسمح أو يمنع الاتصالات وفق قواعد محددة.</p></div>
+<div class="card"><div class="ic">🔐</div><h3>التشفير</h3><p>تحويل البيانات إلى رموز لا يفهمها إلا من يملك المفتاح.</p></div>
+<div class="card"><div class="ic">🪪</div><h3>المصادقة الثنائية</h3><p>التحقق من الهوية بخطوتين: كلمة المرور ثم رمز إضافي.</p></div>
+<div class="card"><div class="ic">🌐</div><h3>الشبكة الافتراضية VPN</h3><p>نفق مشفّر يحمي اتصالك ويخفي بياناتك على الشبكات العامة.</p></div>
+</div>
+</section>
+
+<section id="ex">
+<h2>أمثلة على الهجمات</h2>
+<p class="sub">كيف تحدث وكيف نتجنبها</p>
+<div class="grid">
+<div class="card"><div class="ic">📧</div><h3>رسالة بنكية مزيفة</h3><p>رسالة تدّعي أن حسابك موقوف وتطلب رقم البطاقة. الحل: لا تضغطي الرابط وتواصلي مع البنك رسميًا.</p><span class="tag">تصيّد</span></div>
+<div class="card"><div class="ic">💰</div><h3>برمجيات الفدية</h3><p>تُشفّر ملفاتك وتطلب مبلغًا لفكها. الحل: نسخ احتياطي منتظم وتحديث الأنظمة.</p><span class="tag">برمجيات خبيثة</span></div>
+<div class="card"><div class="ic">📶</div><h3>واي فاي عام مزيف</h3><p>شبكة بنفس اسم المقهى تلتقط بياناتك. الحل: تجنّبي إدخال كلمات المرور واستخدمي VPN.</p><span class="tag">اعتراض الشبكة</span></div>
+<div class="card"><div class="ic">🔑</div><h3>تخمين كلمة المرور</h3><p>تجربة آلاف الكلمات حتى تنجح. الحل: كلمة مرور طويلة ومعقدة ومصادقة ثنائية.</p><span class="tag">هجوم القوة الغاشمة</span></div>
+<div class="card"><div class="ic">🎭</div><h3>الهندسة الاجتماعية</h3><p>شخص يتصل ويدّعي أنه من الدعم الفني ليحصل على معلوماتك. الحل: لا تشاركي رموز التحقق مع أحد.</p><span class="tag">خداع بشري</span></div>
+<div class="card"><div class="ic">🚫</div><h3>حجب الخدمة DDoS</h3><p>إغراق موقع بطلبات كثيرة حتى يتعطل. الحل: أنظمة حماية وتوزيع الحمل.</p><span class="tag">هجوم على التوافر</span></div>
+</div>
+</section>
+
+<section id="jobs">
+<h2>الوظائف في الأمن السيبراني</h2>
+<p class="sub">مجال واسع وفرصه كثيرة</p>
+<div class="grid">
+<div class="card"><div class="ic">🛡️</div><h3>محللة أمن المعلومات</h3><p>تراقب الأنظمة وتكتشف التهديدات وتستجيب للحوادث.</p></div>
+<div class="card"><div class="ic">🕵️‍♀️</div><h3>مختبِرة اختراق</h3><p>تحاول اختراق الأنظمة بتصريح لاكتشاف الثغرات قبل المهاجمين.</p></div>
+<div class="card"><div class="ic">🧪</div><h3>محللة برمجيات خبيثة</h3><p>تفكك البرامج الضارة وتفهم طريقة عملها.</p></div>
+<div class="card"><div class="ic">🏗️</div><h3>مهندسة أمن</h3><p>تصمم وتبني أنظمة وشبكات آمنة.</p></div>
+<div class="card"><div class="ic">🔎</div><h3>خبيرة الأدلة الرقمية</h3><p>تحقق في الجرائم الإلكترونية وتجمع الأدلة.</p></div>
+<div class="card"><div class="ic">📋</div><h3>مسؤولة الامتثال والحوكمة</h3><p>تضمن التزام المؤسسة بالأنظمة والمعايير الأمنية.</p></div>
+</div>
+</section>
+
+<section id="try">
+<h2>جرّبي بنفسك</h2>
+<p class="sub">أدوات تفاعلية للتدريب</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">
+<div class="card"><h3>🔑 قوة كلمة المرور</h3><input class="inp" id="pw" placeholder="اكتبي كلمة مرور للتجربة فقط" autocomplete="off"><div class="bar"><i id="pwb"></i></div><p id="pwt" style="margin-top:8px">اكتبي لترين التقييم. لا تستخدمي كلمة مرورك الحقيقية.</p></div>
+<div class="card"><h3>🎣 تصيّد أم رسالة سليمة؟</h3><p id="qt" style="color:var(--tx)"></p><div class="qb"><button style="background:#e11d48" id="qy">تصيّد</button><button style="background:#16a34a" id="qn">سليمة</button></div><p id="qr"></p></div>
+</div>
+</section>
+
+<section id="tips">
+<h2>نصائح للحماية</h2>
+<p class="sub">خطوات بسيطة تصنع فرقًا</p>
+<div class="grid">
+<div class="card"><div class="ic">✅</div><h3>كلمات مرور قوية</h3><p>طويلة ومختلفة لكل حساب.</p></div>
+<div class="card"><div class="ic">✅</div><h3>حدّثي أجهزتك</h3><p>التحديثات تسدّ الثغرات المعروفة.</p></div>
+<div class="card"><div class="ic">✅</div><h3>فكّري قبل الضغط</h3><p>تحقّقي من الروابط والمرسل.</p></div>
+<div class="card"><div class="ic">✅</div><h3>نسخ احتياطي</h3><p>احفظي نسخة من ملفاتك المهمة.</p></div>
+</div>
+</section>
+</main>
+</div>
+
+<div id="board"><main>
+<section>
+<h2>لوحة المناقشة</h2>
+<p class="sub">اضغطي على الزر لفتح أعمال الطالبات.</p>
+<a class="btn" style="background:var(--ac);color:#fff;font-size:20px;padding:16px 36px" href="https://docs.google.com/spreadsheets/d/1HbDUq0d0BLjwoKp88czQ_7NkOZ9TJ_Um6IwB6bkEZxY/edit?usp=sharing" target="_blank" rel="noopener">📂 أعمال الطالبات</a>
+<div id="msg" hidden style="display:none"></div>
+<div class="grid" id="grid" hidden style="display:none"></div>
+</section>
+</main></div>
+
+<footer>🛡️ موقع الأمن السيبراني<br>إعداد خريجات ٣/٦<br>إشراف المعلمة: سعيدة الطلحي</footer>
+
+<script>
+var NAMES=["ايثار حولدار","بتول فلاته","بشرى الشريف","تالا الشريف","تالا الششتاوي","حلا بدوي","ديالا باسليمان","رؤى فاضل","رتال الهوساوي","غلا عسيري","غفران الشنبري","لارا موضنه","لارا المنتشري","لارين باجبران","لانا غزاوي","لما الجحدلي","لمار الاسمري","لمار الهذلي","لمار سعيد الله","لين جستنية","لين الحربي","ليان الكربي","لينا المجنوني","ليلى حلواني","لجين حولدار","مشاعل الشهراني","معاني الزهراني","مها المالكي","ملك الحربي","ملك طلعت","ملكة الدعيس","منال المدني","ولاء تركستاني","مرام"];
+var LIST=NAMES.map(function(n,i){return[n,'s'+(i+1)]});LIST.splice(25,0,["لجين غازي",'s35']);
+var data={},db=null,assets=null;
+function route(){document.body.classList.toggle('show-board',location.hash==='#board');if(location.hash!=='#board'&&location.hash.length>1){var e=document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView()}else window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+(function(){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.style.transitionDelay=''},900)}})},{threshold:.1});
+ document.querySelectorAll('#home .card,#home .def,#home .tri div,#home h2').forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%6)*70+'ms';io.observe(el)});
+ var pw=document.getElementById('pw'),pb=document.getElementById('pwb'),pt=document.getElementById('pwt');
+ pw.oninput=function(){var v=pw.value,s=0;if(v.length>=8)s++;if(v.length>=12)s++;if(/[a-z]/.test(v)&&/[A-Z]/.test(v))s++;if(/\d/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
+  if(!v){pb.style.width='0';pt.textContent='اكتبي لترين التقييم.';return}
+  var L=[['ضعيفة جدًا','#e11d48'],['ضعيفة','#f97316'],['متوسطة','#eab308'],['جيدة','#84cc16'],['قوية','#16a34a'],['ممتازة','#0ea5a4']][s];
+  pb.style.width=(s+1)*16.6+'%';pb.style.background=L[1];pt.textContent='كلمة المرور '+L[0]+(s<4?' — أضيفي طولًا ورموزًا وأرقامًا وحروفًا كبيرة وصغيرة.':'.')};
+ var QZ=[['رسالة: «حسابك البنكي موقوف! اضغطي الرابط خلال ساعة وأدخلي رقم بطاقتك»',1,'الاستعجال وطلب بيانات البطاقة علامتان على التصيّد.'],['رسالة من صديقتك المعروفة على رقمها المحفوظ: «شفتي الواجب؟»',0,'مرسل معروف ولا يوجد طلب بيانات حساسة.'],['بريد: «ربحتِ آيفون مجانًا! ادفعي رسوم الشحن عبر هذا الرابط»',1,'جائزة مفاجئة مع طلب دفع خدعة شائعة.'],['إشعار داخل تطبيق المدرسة الرسمي بموعد الاختبار',0,'الإشعار من التطبيق الرسمي نفسه بلا طلب بيانات.'],['اتصال: «أنا من الدعم الفني، أخبريني برمز التحقق الذي وصلك»',1,'لا تشاركي رمز التحقق مع أي أحد.']],qi=0,sc=0,qt=document.getElementById('qt'),qr=document.getElementById('qr'),qy=document.getElementById('qy'),qn=document.getElementById('qn'),lock=false;
+ function show(){lock=false;qr.textContent='';qy.style.display=qn.style.display='';qt.textContent=(qi+1)+'/'+QZ.length+' — '+QZ[qi][0]}
+ function ans(p){if(lock)return;lock=true;var q=QZ[qi],ok=(p==q[1]);if(ok)sc++;qr.textContent=(ok?'✅ صحيح! ':'❌ ليس تمامًا. ')+q[2];
+  setTimeout(function(){qi++;if(qi>=QZ.length){qt.textContent='نتيجتك: '+sc+' من '+QZ.length+(sc>=4?' 🎉 ممتاز!':' 👍 حاولي مرة أخرى');qr.textContent='';qy.style.display=qn.style.display='none';qi=0;sc=0;setTimeout(show,4000)}else show()},2200)}
+ qy.onclick=function(){ans(1)};qn.onclick=function(){ans(0)};show();
+})();
+function note(t){var m=document.getElementById('msg');m.textContent=t;m.hidden=!t}
+function render(){
+ var g=document.getElementById('grid');g.textContent='';
+ LIST.forEach(function(p){var n=p[0];
+  var id=p[1],files=(data[id]&&data[id].files)||[];
+  var c=document.createElement('div');c.className='card stu';
+  var top=document.createElement('div');top.className='top';
+  var av=document.createElement('div');av.className='av';av.textContent=n.charAt(0);
+  var h=document.createElement('h3');h.textContent=n;
+  top.appendChild(av);top.appendChild(h);c.appendChild(top);
+  var fl=document.createElement('div');fl.className='files';
+  if(!files.length){var s=document.createElement('small');s.textContent='لا توجد ملفات بعد';fl.appendChild(s)}
+  files.forEach(function(f){var a=document.createElement('a');a.href=f.url;a.target='_blank';a.rel='noopener';a.textContent='📎 '+f.name;fl.appendChild(a)});
+  c.appendChild(fl);
+  var b=document.createElement('button');b.className='plus';b.textContent='+';b.title='رفع ملف';
+  b.onclick=function(){pick(id,b)};
+  c.appendChild(b);g.appendChild(c);
+ });
+}
+function pick(id,btn){
+ if(!assets||!db){note('رفع الملفات غير متاح حاليًا، تأكدي من تسجيل الدخول وصلاحية الرفع.');return}
+ var inp=document.createElement('input');inp.type='file';
+ inp.onchange=async function(){
+  var f=inp.files[0];if(!f)return;
+  btn.disabled=true;note('جارٍ رفع الملف...');
+  try{
+   var r=await assets.upload(f);
+   var cur=((data[id]&&data[id].files)||[]).slice();
+   cur.push({name:f.name,url:r.url,id:r.id});
+   await db.collection('board').doc(id).set({files:cur});
+   note('تم رفع الملف ✅');
+  }catch(e){note('تعذر الرفع: '+((e&&e.message)||'خطأ غير معروف'))}
+  btn.disabled=false;
+ };
+ inp.click();
+}
+render();
+(async function(){
+ try{
+  db=await claude.use('db');assets=await claude.use('assets');
+  if(!db){note('سجّلي الدخول لعرض الملفات ورفعها.');return}
+  var t=setTimeout(function(){note('تعذر تحميل اللوحة.')},10000);
+  db.collection('board').onSnapshot(function(s){clearTimeout(t);data={};s.docs.forEach(function(d){data[d.id]=d.data()});render()},function(){clearTimeout(t);note('تعذر تحميل اللوحة.')});
+ }catch(e){note('تعذر تحميل اللوحة.')}
+})();
+</script>
+</body>
+</html>
